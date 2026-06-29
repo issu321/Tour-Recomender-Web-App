@@ -1,0 +1,330 @@
+{% extends "base.html" %}
+
+{% block title %}Features - Tour Recommender{% endblock %}
+
+{% block extra_css %}
+<style>
+/* issu321 Branding - Mohammed Usman */
+.branding-footer {
+    margin-top: 3rem;
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(139,92,246,0.08));
+    border-top: 2px solid var(--accent-primary, #3b82f6);
+    border-radius: var(--radius-xl, 16px) var(--radius-xl, 16px) 0 0;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+.branding-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b);
+}
+.branding-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+.branding-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.25rem;
+}
+.branding-tagline {
+    font-size: 0.85rem;
+    color: var(--text-muted, #6b7280);
+}
+.branding-tagline a {
+    color: var(--accent-primary, #3b82f6);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px dashed currentColor;
+}
+.branding-center {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.branding-link {
+    color: var(--text-secondary, #4b5563);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+.branding-link:hover {
+    color: var(--accent-primary, #3b82f6);
+    transform: translateX(4px);
+}
+.branding-right {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+.branding-social {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.branding-social::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.2);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.branding-social:hover::after {
+    opacity: 1;
+}
+.branding-social:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.branding-social.whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); }
+.branding-social.telegram { background: linear-gradient(135deg, #0088cc, #00aaff); }
+.branding-social.github { background: linear-gradient(135deg, #333, #555); }
+.branding-welcome {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 15px 35px rgba(59,130,246,0.35);
+    z-index: 10000;
+    transform: translateX(400px);
+    opacity: 0;
+    animation: brandingSlideIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.2s forwards, brandingFadeOut 0.6s ease 5s forwards;
+    max-width: 340px;
+    pointer-events: none;
+}
+.branding-welcome span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+@keyframes brandingSlideIn {
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes brandingFadeOut {
+    to { opacity: 0; transform: translateX(400px); }
+}
+@media (max-width: 768px) {
+    .branding-container { grid-template-columns: 1fr; gap: 1rem; }
+    .branding-welcome { bottom: 15px; right: 15px; left: 15px; max-width: none; font-size: 0.85rem; }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+<section class="section" style="padding-top: 100px;">
+    <div class="section-header">
+        <h1 class="section-title">Features & Capabilities</h1>
+        <p class="section-subtitle">Discover what makes our Tour Recommender a powerful travel companion</p>
+    </div>
+
+    <!-- Main Features Grid -->
+    <div class="grid grid-3" style="margin-bottom: 4rem;">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-brain"></i></div>
+            <h3 class="feature-title">Collaborative Filtering</h3>
+            <p class="feature-desc">Our core recommendation engine uses collaborative filtering algorithms to analyze user behavior patterns and find users with similar tastes. By comparing your ratings with other travelers, the system predicts destinations you will love based on what similar users enjoyed.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon" style="background: linear-gradient(135deg, #ec4899, #f59e0b);"><i class="fas fa-sliders-h"></i></div>
+            <h3 class="feature-title">Smart Filtering</h3>
+            <p class="feature-desc">Filter destinations by country, category, price range, and best travel season. Our advanced search helps you find exactly what you are looking for, whether it is a budget beach getaway or a luxury mountain retreat.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon" style="background: linear-gradient(135deg, #22c55e, #10b981);"><i class="fas fa-search"></i></div>
+            <h3 class="feature-title">Intelligent Search</h3>
+            <p class="feature-desc">Search across destination names, cities, countries, and descriptions. The search algorithm matches your query against all relevant fields to surface the most relevant tourist places instantly.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon" style="background: linear-gradient(135deg, #f59e0b, #ef4444);"><i class="fas fa-star"></i></div>
+            <h3 class="feature-title">User Ratings & Reviews</h3>
+            <p class="feature-desc">Rate and review places you have visited. Your ratings feed directly into the collaborative filtering engine, continuously improving recommendation accuracy. Read honest reviews from fellow travelers.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon" style="background: linear-gradient(135deg, #8b5cf6, #6366f1);"><i class="fas fa-globe-americas"></i></div>
+            <h3 class="feature-title">Global Destinations</h3>
+            <p class="feature-desc">Explore curated tourist places from over 10 countries including France, Japan, Greece, India, Peru, Maldives, USA, Indonesia, Italy, Egypt, and Thailand. Each destination includes real images and detailed information.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);"><i class="fas fa-user-cog"></i></div>
+            <h3 class="feature-title">Personalized Profile</h3>
+            <p class="feature-desc">Set your travel preferences including favorite categories, preferred countries, and budget range. The system uses these preferences alongside collaborative filtering to deliver the most relevant suggestions.</p>
+        </div>
+    </div>
+
+    <!-- How Collaborative Filtering Works -->
+    <div style="background: var(--bg-glass); border-radius: var(--radius-xl); padding: 3rem; margin-bottom: 4rem; backdrop-filter: blur(10px); border: 1px solid var(--border-color);">
+        <div class="section-header">
+            <h2 class="section-title">How Collaborative Filtering Works</h2>
+            <p class="section-subtitle">Understanding the technology behind your recommendations</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; max-width: 1100px; margin: 0 auto;">
+            <div class="card-clay" style="padding: 2rem; text-align: center;">
+                <div style="width: 60px; height: 60px; background: var(--accent-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 1.5rem; font-weight: 700;">1</div>
+                <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">Data Collection</h3>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7;">Users rate tourist destinations on a scale of 1-5 stars. Each rating creates a data point in the user-item matrix.</p>
+            </div>
+
+            <div class="card-clay" style="padding: 2rem; text-align: center;">
+                <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #ec4899, #f59e0b); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 1.5rem; font-weight: 700;">2</div>
+                <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">Similarity Computation</h3>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7;">The system calculates cosine similarity between users based on their rating patterns to find travelers with similar preferences.</p>
+            </div>
+
+            <div class="card-clay" style="padding: 2rem; text-align: center;">
+                <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #22c55e, #10b981); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 1.5rem; font-weight: 700;">3</div>
+                <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">Prediction</h3>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7;">Using weighted averages from similar users, the algorithm predicts ratings for destinations you have not yet rated.</p>
+            </div>
+
+            <div class="card-clay" style="padding: 2rem; text-align: center;">
+                <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #06b6d4, #3b82f6); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 1.5rem; font-weight: 700;">4</div>
+                <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">Recommendation</h3>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7;">Destinations with the highest predicted ratings are surfaced as personalized recommendations for you.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="section-header">
+        <h2 class="section-title">Technology Stack</h2>
+        <p class="section-subtitle">Built with modern technologies for performance and reliability</p>
+    </div>
+
+    <div class="grid grid-4" style="max-width: 1000px; margin: 0 auto 4rem;">
+        <div class="card-clay" style="padding: 1.5rem; text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">&#128013;</div>
+            <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary);">Python</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.25rem;">Backend Logic</p>
+        </div>
+        <div class="card-clay" style="padding: 1.5rem; text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">&#127858;</div>
+            <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary);">Flask</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.25rem;">Web Framework</p>
+        </div>
+        <div class="card-clay" style="padding: 1.5rem; text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">&#128230;</div>
+            <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary);">SQLite</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.25rem;">Database</p>
+        </div>
+        <div class="card-clay" style="padding: 1.5rem; text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">&#129302;</div>
+            <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary);">scikit-learn</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.25rem;">ML / CF Engine</p>
+        </div>
+        <div class="card-clay" style="padding: 1.5rem; text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">&#128202;</div>
+            <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary);">NumPy / Pandas</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.25rem;">Data Processing</p>
+        </div>
+        <div class="card-clay" style="padding: 1.5rem; text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">&#127912;</div>
+            <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary);">CSS3</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.25rem;">Glass/Clay UI</p>
+        </div>
+        <div class="card-clay" style="padding: 1.5rem; text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">&#128187;</div>
+            <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary);">Jinja2</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.25rem;">Templating</p>
+        </div>
+        <div class="card-clay" style="padding: 1.5rem; text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">&#128274;</div>
+            <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary);">Werkzeug</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.25rem;">Security</p>
+        </div>
+    </div>
+</section>
+
+    <!-- issu321 Branding Footer -->
+    <div class="branding-footer">
+        <div class="branding-container">
+            <div class="branding-left">
+                <h3 class="branding-name">Mohammed Usman</h3>
+                <p class="branding-tagline">Portfolio: <a href="https://issu321.github.io/issu321/" target="_blank" rel="noopener">issu321.github.io/issu321/</a></p>
+            </div>
+            <div class="branding-center">
+                <a href="mailto:jaafreeusman@gmail.com" class="branding-link"><i class="fas fa-envelope"></i> jaafreeusman@gmail.com</a>
+                <a href="tel:+918884294749" class="branding-link"><i class="fas fa-phone"></i> +91 8884294749</a>
+            </div>
+            <div class="branding-right">
+                <a href="https://wa.me/918884294749" target="_blank" rel="noopener" class="branding-social whatsapp" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://t.me/+918884294749" target="_blank" rel="noopener" class="branding-social telegram" title="Chat on Telegram"><i class="fab fa-telegram"></i></a>
+                <a href="https://issu321.github.io/issu321/" target="_blank" rel="noopener" class="branding-social github" title="View Portfolio"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+        <div class="branding-welcome" id="welcomeToast">
+            <span><i class="fas fa-hand-sparkles"></i> Welcome! Crafted by Mohammed Usman (issu321)</span>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+/* issu321 Auto Welcome - Mohammed Usman */
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('%c Welcome to Tour Recommender by Mohammed Usman (issu321) ', 'background: linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:700;');
+    console.log('%c Portfolio: https://issu321.github.io/issu321/ ', 'color:#3b82f6;font-weight:600;font-size:12px;');
+    console.log('%c Email: jaafreeusman@gmail.com | Mob: +91 8884294749 ', 'color:#8b5cf6;font-weight:600;font-size:12px;');
+
+    // Deduplicate branding if base.html also renders it
+    var brandings = document.querySelectorAll('.branding-footer');
+    if (brandings.length > 1) {
+        for (var i = 1; i < brandings.length; i++) {
+            brandings[i].remove();
+        }
+    }
+
+    // Auto welcome toast logic
+    var toast = document.getElementById('welcomeToast');
+    if (toast) {
+        setTimeout(function() {
+            toast.style.animation = 'brandingSlideIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, brandingFadeOut 0.6s ease 4s forwards';
+        }, 100);
+    }
+});
+</script>
+{% endblock %}

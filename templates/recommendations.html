@@ -1,0 +1,352 @@
+{% extends "base.html" %}
+
+{% block title %}My Recommendations - Tour Recommender{% endblock %}
+
+{% block extra_css %}
+<style>
+/* issu321 Branding - Mohammed Usman */
+.branding-footer {
+    margin-top: 3rem;
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(139,92,246,0.08));
+    border-top: 2px solid var(--accent-primary, #3b82f6);
+    border-radius: var(--radius-xl, 16px) var(--radius-xl, 16px) 0 0;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+.branding-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b);
+}
+.branding-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+.branding-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.25rem;
+}
+.branding-tagline {
+    font-size: 0.85rem;
+    color: var(--text-muted, #6b7280);
+}
+.branding-tagline a {
+    color: var(--accent-primary, #3b82f6);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px dashed currentColor;
+}
+.branding-center {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.branding-link {
+    color: var(--text-secondary, #4b5563);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+.branding-link:hover {
+    color: var(--accent-primary, #3b82f6);
+    transform: translateX(4px);
+}
+.branding-right {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+.branding-social {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.branding-social::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.2);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.branding-social:hover::after {
+    opacity: 1;
+}
+.branding-social:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.branding-social.whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); }
+.branding-social.telegram { background: linear-gradient(135deg, #0088cc, #00aaff); }
+.branding-social.github { background: linear-gradient(135deg, #333, #555); }
+.branding-welcome {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 15px 35px rgba(59,130,246,0.35);
+    z-index: 10000;
+    transform: translateX(400px);
+    opacity: 0;
+    animation: brandingSlideIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.2s forwards, brandingFadeOut 0.6s ease 5s forwards;
+    max-width: 340px;
+    pointer-events: none;
+}
+.branding-welcome span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+@keyframes brandingSlideIn {
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes brandingFadeOut {
+    to { opacity: 0; transform: translateX(400px); }
+}
+@media (max-width: 768px) {
+    .branding-container { grid-template-columns: 1fr; gap: 1rem; }
+    .branding-welcome { bottom: 15px; right: 15px; left: 15px; max-width: none; font-size: 0.85rem; }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+<section class="section" style="padding-top: 100px;">
+    <div class="section-header">
+        <h1 class="section-title">Your Personalized Recommendations</h1>
+        <p class="section-subtitle">Destinations curated just for you based on collaborative filtering</p>
+    </div>
+
+    <!-- Collaborative Filtering Recommendations -->
+    <div style="margin-bottom: 4rem;">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="width: 50px; height: 50px; background: var(--accent-gradient); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">&#129302;</div>
+            <div>
+                <h2 style="font-size: 1.4rem; font-weight: 700; color: var(--text-primary);">AI-Powered Recommendations</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Based on users with similar preferences</p>
+            </div>
+        </div>
+
+        {% if cf_places %}
+        <div class="grid grid-3">
+            {% for place in cf_places %}
+            <div class="card stagger-{{ loop.index % 4 + 1 }}">
+                <div style="overflow: hidden; border-radius: var(--radius-lg) var(--radius-lg) 0 0; position: relative;">
+                    <img src="{{ url_for('static', filename='images/' + place.image) }}" alt="{{ place.name }}" class="card-image"
+                         onerror="this.src='{{ url_for('static', filename='images/destinations.png') }}'">
+                    <div style="position: absolute; top: 12px; left: 12px; background: var(--accent-gradient); padding: 4px 12px; border-radius: 50px; color: white; font-size: 0.8rem; font-weight: 700;">
+                        <i class="fas fa-robot"></i> Recommended
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem; flex-wrap: wrap;">
+                        <span class="badge badge-country">{{ place.country }}</span>
+                        <span class="badge badge-category">{{ place.category }}</span>
+                    </div>
+                    <h3 class="card-title">{{ place.name }}</h3>
+                    <p class="card-text">{{ place.description[:100] }}...</p>
+                    <div class="card-meta">
+                        <span class="card-rating"><i class="fas fa-star"></i> {{ place.rating }}</span>
+                        <span class="price-range {% if place.price_range == '$' %}price-low{% elif place.price_range in ['$$', '$$$'] %}price-mid{% else %}price-high{% endif %}">{{ place.price_range }}</span>
+                    </div>
+                    <a href="{{ url_for('place_detail', place_id=place.id) }}" class="btn btn-primary btn-sm" style="margin-top: 1rem; width: 100%;">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">&#129302;</div>
+            <h3 class="empty-state-title">Start Rating Places</h3>
+            <p>Rate a few destinations to get personalized AI recommendations</p>
+            <a href="{{ url_for('places') }}" class="btn btn-primary" style="margin-top: 1rem;">
+                <i class="fas fa-compass"></i> Explore Places
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Content-Based Recommendations -->
+    <div style="margin-bottom: 4rem;">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #ec4899, #f59e0b); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">&#127912;</div>
+            <div>
+                <h2 style="font-size: 1.4rem; font-weight: 700; color: var(--text-primary);">Based on Your Preferences</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Matching your favorite categories and countries</p>
+            </div>
+        </div>
+
+        {% if cb_places %}
+        <div class="grid grid-4">
+            {% for place in cb_places %}
+            <div class="card">
+                <div style="overflow: hidden; border-radius: var(--radius-lg) var(--radius-lg) 0 0;">
+                    <img src="{{ url_for('static', filename='images/' + place.image) }}" alt="{{ place.name }}" class="card-image"
+                         onerror="this.src='{{ url_for('static', filename='images/destinations.png') }}'">
+                </div>
+                <div class="card-body">
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem; flex-wrap: wrap;">
+                        <span class="badge badge-country">{{ place.country }}</span>
+                        <span class="badge badge-category">{{ place.category }}</span>
+                    </div>
+                    <h3 class="card-title" style="font-size: 1.1rem;">{{ place.name }}</h3>
+                    <div class="card-meta" style="margin-top: 0.75rem;">
+                        <span class="card-rating"><i class="fas fa-star"></i> {{ place.rating }}</span>
+                        <span>{{ place.price_range }}</span>
+                    </div>
+                    <a href="{{ url_for('place_detail', place_id=place.id) }}" class="btn btn-primary btn-sm" style="margin-top: 0.75rem; width: 100%;">
+                        View <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p style="color: var(--text-muted);">Set your preferences in your profile to see content-based recommendations</p>
+            <a href="{{ url_for('profile') }}" class="btn btn-secondary" style="margin-top: 1rem;">
+                <i class="fas fa-cog"></i> Update Preferences
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Your Rated Places -->
+    <div>
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #22c55e, #10b981); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">&#11088;</div>
+            <div>
+                <h2 style="font-size: 1.4rem; font-weight: 700; color: var(--text-primary);">Your Ratings</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Places you have rated and reviewed</p>
+            </div>
+        </div>
+
+        {% if user_rated %}
+        <div class="grid grid-3">
+            {% for place in user_rated %}
+            <div class="card">
+                <div style="overflow: hidden; border-radius: var(--radius-lg) var(--radius-lg) 0 0;">
+                    <img src="{{ url_for('static', filename='images/' + place.image) }}" alt="{{ place.name }}" class="card-image"
+                         onerror="this.src='{{ url_for('static', filename='images/destinations.png') }}'">
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title" style="font-size: 1.1rem;">{{ place.name }}</h3>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0;">
+                        <span style="color: #f59e0b; font-weight: 700;">
+                            {% for i in range(place.rating|int) %}<i class="fas fa-star"></i>{% endfor %}
+                        </span>
+                        <span style="color: var(--text-muted); font-size: 0.85rem;">Your rating: {{ place.rating }}</span>
+                    </div>
+                    {% if place.review %}
+                    <p class="card-text" style="font-size: 0.85rem;">"{{ place.review[:80] }}{% if place.review|length > 80 %}...{% endif %}"</p>
+                    {% endif %}
+                    <a href="{{ url_for('place_detail', place_id=place.id) }}" class="btn btn-secondary btn-sm" style="width: 100%;">
+                        Update Rating <i class="fas fa-edit"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">&#11088;</div>
+            <h3 class="empty-state-title">No Ratings Yet</h3>
+            <p>Start rating places to improve your recommendations</p>
+            <a href="{{ url_for('places') }}" class="btn btn-primary" style="margin-top: 1rem;">
+                <i class="fas fa-compass"></i> Explore & Rate
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+    <!-- issu321 Branding Footer -->
+    <div class="branding-footer">
+        <div class="branding-container">
+            <div class="branding-left">
+                <h3 class="branding-name">Mohammed Usman</h3>
+                <p class="branding-tagline">Portfolio: <a href="https://issu321.github.io/issu321/" target="_blank" rel="noopener">issu321.github.io/issu321/</a></p>
+            </div>
+            <div class="branding-center">
+                <a href="mailto:jaafreeusman@gmail.com" class="branding-link"><i class="fas fa-envelope"></i> jaafreeusman@gmail.com</a>
+                <a href="tel:+918884294749" class="branding-link"><i class="fas fa-phone"></i> +91 8884294749</a>
+            </div>
+            <div class="branding-right">
+                <a href="https://wa.me/918884294749" target="_blank" rel="noopener" class="branding-social whatsapp" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://t.me/+918884294749" target="_blank" rel="noopener" class="branding-social telegram" title="Chat on Telegram"><i class="fab fa-telegram"></i></a>
+                <a href="https://issu321.github.io/issu321/" target="_blank" rel="noopener" class="branding-social github" title="View Portfolio"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+        <div class="branding-welcome" id="welcomeToast">
+            <span><i class="fas fa-hand-sparkles"></i> Welcome! Crafted by Mohammed Usman (issu321)</span>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+/* issu321 Auto Welcome - Mohammed Usman */
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('%c Welcome to Tour Recommender by Mohammed Usman (issu321) ', 'background: linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:700;');
+    console.log('%c Portfolio: https://issu321.github.io/issu321/ ', 'color:#3b82f6;font-weight:600;font-size:12px;');
+    console.log('%c Email: jaafreeusman@gmail.com | Mob: +91 8884294749 ', 'color:#8b5cf6;font-weight:600;font-size:12px;');
+
+    // Deduplicate branding if base.html also renders it
+    var brandings = document.querySelectorAll('.branding-footer');
+    if (brandings.length > 1) {
+        for (var i = 1; i < brandings.length; i++) {
+            brandings[i].remove();
+        }
+    }
+
+    // Auto welcome toast logic
+    var toast = document.getElementById('welcomeToast');
+    if (toast) {
+        setTimeout(function() {
+            toast.style.animation = 'brandingSlideIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, brandingFadeOut 0.6s ease 4s forwards';
+        }, 100);
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,373 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Tour Recommender{% endblock %}
+
+{% block extra_css %}
+<style>
+/* issu321 Branding - Mohammed Usman */
+.branding-footer {
+    margin-top: 3rem;
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(139,92,246,0.08));
+    border-top: 2px solid var(--accent-primary, #3b82f6);
+    border-radius: var(--radius-xl, 16px) var(--radius-xl, 16px) 0 0;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+.branding-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b);
+}
+.branding-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+.branding-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.25rem;
+}
+.branding-tagline {
+    font-size: 0.85rem;
+    color: var(--text-muted, #6b7280);
+}
+.branding-tagline a {
+    color: var(--accent-primary, #3b82f6);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px dashed currentColor;
+}
+.branding-center {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.branding-link {
+    color: var(--text-secondary, #4b5563);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+.branding-link:hover {
+    color: var(--accent-primary, #3b82f6);
+    transform: translateX(4px);
+}
+.branding-right {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+.branding-social {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.branding-social::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.2);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.branding-social:hover::after {
+    opacity: 1;
+}
+.branding-social:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.branding-social.whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); }
+.branding-social.telegram { background: linear-gradient(135deg, #0088cc, #00aaff); }
+.branding-social.github { background: linear-gradient(135deg, #333, #555); }
+.branding-welcome {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 15px 35px rgba(59,130,246,0.35);
+    z-index: 10000;
+    transform: translateX(400px);
+    opacity: 0;
+    animation: brandingSlideIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.2s forwards, brandingFadeOut 0.6s ease 5s forwards;
+    max-width: 340px;
+    pointer-events: none;
+}
+.branding-welcome span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+@keyframes brandingSlideIn {
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes brandingFadeOut {
+    to { opacity: 0; transform: translateX(400px); }
+}
+@media (max-width: 768px) {
+    .branding-container { grid-template-columns: 1fr; gap: 1rem; }
+    .branding-welcome { bottom: 15px; right: 15px; left: 15px; max-width: none; font-size: 0.85rem; }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <img src="{{ url_for('static', filename='images/hero_travel.png') }}" alt="Travel" class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <i class="fas fa-sparkles"></i>
+            AI-Powered Travel Recommendations
+        </div>
+        <h1 class="hero-title">Discover Your Next Adventure</h1>
+        <p class="hero-subtitle">
+            Intelligent travel recommendations powered by collaborative filtering.
+            Find the perfect destinations tailored to your preferences.
+        </p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('places') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-compass"></i> Explore Places
+            </a>
+            {% if not session.user_id %}
+            <a href="{{ url_for('register') }}" class="btn btn-secondary btn-lg">
+                <i class="fas fa-user-plus"></i> Get Started
+            </a>
+            {% else %}
+            <a href="{{ url_for('recommendations') }}" class="btn btn-secondary btn-lg">
+                <i class="fas fa-magic"></i> My Recommendations
+            </a>
+            {% endif %}
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search destinations, countries, or experiences...">
+            <button class="btn btn-primary" id="searchBtn">
+                <i class="fas fa-search"></i> Search
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Destinations -->
+<section class="section">
+    <div class="section-header">
+        <h2 class="section-title">Featured Destinations</h2>
+        <p class="section-subtitle">Handpicked top-rated tourist places from around the world</p>
+    </div>
+
+    <div class="grid grid-4">
+        {% for place in featured %}
+        <div class="card stagger-{{ loop.index % 4 + 1 }}">
+            <div style="overflow: hidden; border-radius: var(--radius-lg) var(--radius-lg) 0 0;">
+                <img src="{{ url_for('static', filename='images/' + place.image) }}" alt="{{ place.name }}" class="card-image"
+                     onerror="this.src='{{ url_for('static', filename='images/destinations.png') }}'">
+            </div>
+            <div class="card-body">
+                <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
+                    <span class="badge badge-country">{{ place.country }}</span>
+                    <span class="badge badge-category">{{ place.category }}</span>
+                </div>
+                <h3 class="card-title">{{ place.name }}</h3>
+                <p class="card-text">{{ place.description[:100] }}...</p>
+                <div class="card-meta">
+                    <span class="card-rating">
+                        <i class="fas fa-star"></i> {{ place.rating }}
+                    </span>
+                    <span class="price-range {% if place.price_range == '$' %}price-low{% elif place.price_range in ['$$', '$$$'] %}price-mid{% else %}price-high{% endif %}">
+                        {{ place.price_range }}
+                    </span>
+                    <span><i class="fas fa-map-marker-alt"></i> {{ place.city }}</span>
+                </div>
+                <a href="{{ url_for('place_detail', place_id=place.id) }}" class="btn btn-primary btn-sm" style="margin-top: 1rem; width: 100%;">
+                    View Details <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="text-align: center; margin-top: 2.5rem;">
+        <a href="{{ url_for('places') }}" class="btn btn-secondary btn-lg">
+            View All Destinations <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="section" style="background: var(--bg-glass); border-radius: var(--radius-xl); margin: 0 2rem; backdrop-filter: blur(10px);">
+    <div class="section-header">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Our collaborative filtering system learns from user preferences to recommend the best destinations for you</p>
+    </div>
+
+    <div class="grid grid-4" style="max-width: 1200px; margin: 0 auto;">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-user-plus"></i></div>
+            <h3 class="feature-title">Create Account</h3>
+            <p class="feature-desc">Sign up and set your travel preferences including favorite categories and budget.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-star"></i></div>
+            <h3 class="feature-title">Rate Places</h3>
+            <p class="feature-desc">Rate tourist destinations you have visited to build your personal taste profile.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-brain"></i></div>
+            <h3 class="feature-title">AI Analysis</h3>
+            <p class="feature-desc">Our collaborative filtering algorithm analyzes patterns across all user ratings.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+            <h3 class="feature-title">Get Recommendations</h3>
+            <p class="feature-desc">Receive personalized destination suggestions based on similar user preferences.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Countries Section -->
+<section class="section">
+    <div class="section-header">
+        <h2 class="section-title">Explore by Country</h2>
+        <p class="section-subtitle">Browse destinations from different countries around the globe</p>
+    </div>
+
+    <div class="grid grid-4" style="max-width: 1000px; margin: 0 auto;">
+        {% for country in countries[:8] %}
+        <a href="{{ url_for('places', country=country) }}" class="card-clay" style="text-decoration: none; color: inherit; padding: 1.5rem; text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">
+                {% if country == 'France' %}&#127467;&#127479;
+                {% elif country == 'Japan' %}&#127471;&#127477;
+                {% elif country == 'Greece' %}&#127468;&#127479;
+                {% elif country == 'India' %}&#127470;&#127475;
+                {% elif country == 'Peru' %}&#127477;&#127466;
+                {% elif country == 'Maldives' %}&#127474;&#127485;
+                {% elif country == 'USA' %}&#127482;&#127480;
+                {% elif country == 'Indonesia' %}&#127470;&#127465;
+                {% elif country == 'Italy' %}&#127470;&#127481;
+                {% elif country == 'Egypt' %}&#127466;&#127468;
+                {% elif country == 'Thailand' %}&#127481;&#127469;
+                {% else %}&#127758;{% endif %}
+            </div>
+            <h3 style="font-size: 1.1rem; font-weight: 700;">{{ country }}</h3>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="section" style="background: var(--bg-glass); border-radius: var(--radius-xl); margin: 0 2rem; backdrop-filter: blur(10px);">
+    <div class="section-header">
+        <h2 class="section-title">Browse by Category</h2>
+        <p class="section-subtitle">Find destinations that match your travel style</p>
+    </div>
+
+    <div class="grid grid-4" style="max-width: 1000px; margin: 0 auto;">
+        {% for category in categories %}
+        <a href="{{ url_for('places', category=category) }}" class="card-clay" style="text-decoration: none; color: inherit; padding: 1.5rem; text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">
+                {% if category == 'Beach' %}&#127958;
+                {% elif category == 'Mountain' %}&#127956;
+                {% elif category == 'Historical' %}&#127963;
+                {% elif category == 'Temple' %}&#9961;
+                {% elif category == 'Landmark' %}&#128508;
+                {% elif category == 'Museum' %}&#127984;
+                {% elif category == 'Nature' %}&#127807;
+                {% elif category == 'Island' %}&#127965;
+                {% else %}&#127759;{% endif %}
+            </div>
+            <h3 style="font-size: 1.1rem; font-weight: 700;">{{ category }}</h3>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+    <!-- issu321 Branding Footer -->
+    <div class="branding-footer">
+        <div class="branding-container">
+            <div class="branding-left">
+                <h3 class="branding-name">Mohammed Usman</h3>
+                <p class="branding-tagline">Portfolio: <a href="https://issu321.github.io/issu321/" target="_blank" rel="noopener">issu321.github.io/issu321/</a></p>
+            </div>
+            <div class="branding-center">
+                <a href="mailto:jaafreeusman@gmail.com" class="branding-link"><i class="fas fa-envelope"></i> jaafreeusman@gmail.com</a>
+                <a href="tel:+918884294749" class="branding-link"><i class="fas fa-phone"></i> +91 8884294749</a>
+            </div>
+            <div class="branding-right">
+                <a href="https://wa.me/918884294749" target="_blank" rel="noopener" class="branding-social whatsapp" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://t.me/+918884294749" target="_blank" rel="noopener" class="branding-social telegram" title="Chat on Telegram"><i class="fab fa-telegram"></i></a>
+                <a href="https://issu321.github.io/issu321/" target="_blank" rel="noopener" class="branding-social github" title="View Portfolio"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+        <div class="branding-welcome" id="welcomeToast">
+            <span><i class="fas fa-hand-sparkles"></i> Welcome! Crafted by Mohammed Usman (issu321)</span>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+/* issu321 Auto Welcome - Mohammed Usman */
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('%c Welcome to Tour Recommender by Mohammed Usman (issu321) ', 'background: linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:700;');
+    console.log('%c Portfolio: https://issu321.github.io/issu321/ ', 'color:#3b82f6;font-weight:600;font-size:12px;');
+    console.log('%c Email: jaafreeusman@gmail.com | Mob: +91 8884294749 ', 'color:#8b5cf6;font-weight:600;font-size:12px;');
+
+    // Deduplicate branding if base.html also renders it
+    var brandings = document.querySelectorAll('.branding-footer');
+    if (brandings.length > 1) {
+        for (var i = 1; i < brandings.length; i++) {
+            brandings[i].remove();
+        }
+    }
+
+    // Auto welcome toast logic
+    var toast = document.getElementById('welcomeToast');
+    if (toast) {
+        setTimeout(function() {
+            toast.style.animation = 'brandingSlideIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, brandingFadeOut 0.6s ease 4s forwards';
+        }, 100);
+    }
+});
+</script>
+{% endblock %}

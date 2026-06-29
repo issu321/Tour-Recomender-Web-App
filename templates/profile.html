@@ -1,0 +1,324 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Tour Recommender{% endblock %}
+
+{% block extra_css %}
+<style>
+/* issu321 Branding - Mohammed Usman */
+.branding-footer {
+    margin-top: 3rem;
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(139,92,246,0.08));
+    border-top: 2px solid var(--accent-primary, #3b82f6);
+    border-radius: var(--radius-xl, 16px) var(--radius-xl, 16px) 0 0;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+.branding-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b);
+}
+.branding-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+.branding-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.25rem;
+}
+.branding-tagline {
+    font-size: 0.85rem;
+    color: var(--text-muted, #6b7280);
+}
+.branding-tagline a {
+    color: var(--accent-primary, #3b82f6);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px dashed currentColor;
+}
+.branding-center {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.branding-link {
+    color: var(--text-secondary, #4b5563);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+.branding-link:hover {
+    color: var(--accent-primary, #3b82f6);
+    transform: translateX(4px);
+}
+.branding-right {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+.branding-social {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.branding-social::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.2);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.branding-social:hover::after {
+    opacity: 1;
+}
+.branding-social:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.branding-social.whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); }
+.branding-social.telegram { background: linear-gradient(135deg, #0088cc, #00aaff); }
+.branding-social.github { background: linear-gradient(135deg, #333, #555); }
+.branding-welcome {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 15px 35px rgba(59,130,246,0.35);
+    z-index: 10000;
+    transform: translateX(400px);
+    opacity: 0;
+    animation: brandingSlideIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.2s forwards, brandingFadeOut 0.6s ease 5s forwards;
+    max-width: 340px;
+    pointer-events: none;
+}
+.branding-welcome span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+@keyframes brandingSlideIn {
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes brandingFadeOut {
+    to { opacity: 0; transform: translateX(400px); }
+}
+@media (max-width: 768px) {
+    .branding-container { grid-template-columns: 1fr; gap: 1rem; }
+    .branding-welcome { bottom: 15px; right: 15px; left: 15px; max-width: none; font-size: 0.85rem; }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+<section class="section" style="padding-top: 100px;">
+    <div class="section-header">
+        <h1 class="section-title">Your Profile</h1>
+        <p class="section-subtitle">Manage your account and travel preferences</p>
+    </div>
+
+    <div style="max-width: 900px; margin: 0 auto;">
+        <!-- User Info Card -->
+        <div class="card-clay" style="padding: 2rem; margin-bottom: 2rem;">
+            <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+                <div style="width: 80px; height: 80px; background: var(--accent-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: 700;">
+                    {{ user.full_name[0] if user.full_name else user.username[0] }}
+                </div>
+                <div>
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: var(--text-primary);">{{ user.full_name or user.username }}</h2>
+                    <p style="color: var(--text-muted);"><i class="fas fa-user"></i> {{ user.username }} &nbsp;|&nbsp; <i class="fas fa-envelope"></i> {{ user.email }}</p>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.25rem;">
+                        <i class="fas fa-calendar"></i> Member since {{ user.created_at }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preferences Form -->
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem;">
+            <h2 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--text-primary);">
+                <i class="fas fa-cog"></i> Travel Preferences
+            </h2>
+
+            <form action="{{ url_for('update_preferences') }}" method="POST">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                    <div class="form-group">
+                        <label class="form-label">Preferred Category</label>
+                        <select name="category" class="filter-select" style="width: 100%;">
+                            <option value="">Any Category</option>
+                            <option value="Beach" {% if preferences and preferences.preferred_category == 'Beach' %}selected{% endif %}>Beach</option>
+                            <option value="Mountain" {% if preferences and preferences.preferred_category == 'Mountain' %}selected{% endif %}>Mountain</option>
+                            <option value="Historical" {% if preferences and preferences.preferred_category == 'Historical' %}selected{% endif %}>Historical</option>
+                            <option value="Temple" {% if preferences and preferences.preferred_category == 'Temple' %}selected{% endif %}>Temple</option>
+                            <option value="Landmark" {% if preferences and preferences.preferred_category == 'Landmark' %}selected{% endif %}>Landmark</option>
+                            <option value="Museum" {% if preferences and preferences.preferred_category == 'Museum' %}selected{% endif %}>Museum</option>
+                            <option value="Nature" {% if preferences and preferences.preferred_category == 'Nature' %}selected{% endif %}>Nature</option>
+                            <option value="Island" {% if preferences and preferences.preferred_category == 'Island' %}selected{% endif %}>Island</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Preferred Country</label>
+                        <select name="country" class="filter-select" style="width: 100%;">
+                            <option value="">Any Country</option>
+                            <option value="France" {% if preferences and preferences.preferred_country == 'France' %}selected{% endif %}>France</option>
+                            <option value="Japan" {% if preferences and preferences.preferred_country == 'Japan' %}selected{% endif %}>Japan</option>
+                            <option value="Greece" {% if preferences and preferences.preferred_country == 'Greece' %}selected{% endif %}>Greece</option>
+                            <option value="India" {% if preferences and preferences.preferred_country == 'India' %}selected{% endif %}>India</option>
+                            <option value="Peru" {% if preferences and preferences.preferred_country == 'Peru' %}selected{% endif %}>Peru</option>
+                            <option value="Maldives" {% if preferences and preferences.preferred_country == 'Maldives' %}selected{% endif %}>Maldives</option>
+                            <option value="USA" {% if preferences and preferences.preferred_country == 'USA' %}selected{% endif %}>USA</option>
+                            <option value="Indonesia" {% if preferences and preferences.preferred_country == 'Indonesia' %}selected{% endif %}>Indonesia</option>
+                            <option value="Italy" {% if preferences and preferences.preferred_country == 'Italy' %}selected{% endif %}>Italy</option>
+                            <option value="Egypt" {% if preferences and preferences.preferred_country == 'Egypt' %}selected{% endif %}>Egypt</option>
+                            <option value="Thailand" {% if preferences and preferences.preferred_country == 'Thailand' %}selected{% endif %}>Thailand</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Budget Range</label>
+                        <select name="budget" class="filter-select" style="width: 100%;">
+                            <option value="">Any Budget</option>
+                            <option value="$" {% if preferences and preferences.budget == '$' %}selected{% endif %}>Budget ($)</option>
+                            <option value="$$" {% if preferences and preferences.budget == '$$' %}selected{% endif %}>Moderate ($$)</option>
+                            <option value="$$$" {% if preferences and preferences.budget == '$$$' %}selected{% endif %}>Premium ($$$)</option>
+                            <option value="$$$$" {% if preferences and preferences.budget == '$$$$' %}selected{% endif %}>Luxury ($$$$)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="margin-top: 1.5rem;">
+                    <i class="fas fa-save"></i> Save Preferences
+                </button>
+            </form>
+        </div>
+
+        <!-- Rated Places -->
+        <div class="card" style="padding: 2rem;">
+            <h2 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--text-primary);">
+                <i class="fas fa-star"></i> Your Rated Places ({{ rated_places|length }})
+            </h2>
+
+            {% if rated_places %}
+            <div class="grid grid-3">
+                {% for place in rated_places %}
+                <div class="card" style="box-shadow: var(--shadow-sm);">
+                    <div style="overflow: hidden; border-radius: var(--radius-lg) var(--radius-lg) 0 0;">
+                        <img src="{{ url_for('static', filename='images/' + place.image) }}" alt="{{ place.name }}" class="card-image" style="height: 160px;"
+                             onerror="this.src='{{ url_for('static', filename='images/destinations.png') }}'">
+                    </div>
+                    <div class="card-body" style="padding: 1rem;">
+                        <h3 class="card-title" style="font-size: 1rem;">{{ place.name }}</h3>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
+                            <span style="color: #f59e0b;">
+                                {% for i in range(place.rating|int) %}<i class="fas fa-star"></i>{% endfor %}
+                            </span>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">{{ place.rating }}/5</span>
+                        </div>
+                        <a href="{{ url_for('place_detail', place_id=place.id) }}" class="btn btn-secondary btn-sm" style="margin-top: 0.75rem; width: 100%;">
+                            Update <i class="fas fa-edit"></i>
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state" style="padding: 2rem;">
+                <p>You haven't rated any places yet.</p>
+                <a href="{{ url_for('places') }}" class="btn btn-primary" style="margin-top: 1rem;">
+                    <i class="fas fa-compass"></i> Start Exploring
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+    <!-- issu321 Branding Footer -->
+    <div class="branding-footer">
+        <div class="branding-container">
+            <div class="branding-left">
+                <h3 class="branding-name">Mohammed Usman</h3>
+                <p class="branding-tagline">Portfolio: <a href="https://issu321.github.io/issu321/" target="_blank" rel="noopener">issu321.github.io/issu321/</a></p>
+            </div>
+            <div class="branding-center">
+                <a href="mailto:jaafreeusman@gmail.com" class="branding-link"><i class="fas fa-envelope"></i> jaafreeusman@gmail.com</a>
+                <a href="tel:+918884294749" class="branding-link"><i class="fas fa-phone"></i> +91 8884294749</a>
+            </div>
+            <div class="branding-right">
+                <a href="https://wa.me/918884294749" target="_blank" rel="noopener" class="branding-social whatsapp" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://t.me/+918884294749" target="_blank" rel="noopener" class="branding-social telegram" title="Chat on Telegram"><i class="fab fa-telegram"></i></a>
+                <a href="https://issu321.github.io/issu321/" target="_blank" rel="noopener" class="branding-social github" title="View Portfolio"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+        <div class="branding-welcome" id="welcomeToast">
+            <span><i class="fas fa-hand-sparkles"></i> Welcome! Crafted by Mohammed Usman (issu321)</span>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+/* issu321 Auto Welcome - Mohammed Usman */
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('%c Welcome to Tour Recommender by Mohammed Usman (issu321) ', 'background: linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:700;');
+    console.log('%c Portfolio: https://issu321.github.io/issu321/ ', 'color:#3b82f6;font-weight:600;font-size:12px;');
+    console.log('%c Email: jaafreeusman@gmail.com | Mob: +91 8884294749 ', 'color:#8b5cf6;font-weight:600;font-size:12px;');
+
+    // Deduplicate branding if base.html also renders it
+    var brandings = document.querySelectorAll('.branding-footer');
+    if (brandings.length > 1) {
+        for (var i = 1; i < brandings.length; i++) {
+            brandings[i].remove();
+        }
+    }
+
+    // Auto welcome toast logic
+    var toast = document.getElementById('welcomeToast');
+    if (toast) {
+        setTimeout(function() {
+            toast.style.animation = 'brandingSlideIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, brandingFadeOut 0.6s ease 4s forwards';
+        }, 100);
+    }
+});
+</script>
+{% endblock %}
