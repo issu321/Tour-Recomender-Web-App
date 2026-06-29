@@ -49,32 +49,32 @@
 
 ```mermaid
 flowchart TB
-    subgraph Client["🖥️ Client Layer"]
+    subgraph Client["Client Layer"]
         A[Browser]
         B[Mobile Device]
     end
 
-    subgraph Server["⚙️ Flask Server Layer"]
+    subgraph Server["Flask Server Layer"]
         C[Flask App]
         D[Jinja2 Templates]
-        E[Static Assets<br/>CSS / JS / Images]
+        E["Static Assets CSS / JS / Images"]
     end
 
-    subgraph Logic["🧠 Business Logic Layer"]
+    subgraph Logic["Business Logic Layer"]
         F[Auth Controller]
         G[Place Controller]
         H[Rating Controller]
         I[Recommendation Engine]
     end
 
-    subgraph ML["🤖 ML Engine Layer"]
+    subgraph ML["ML Engine Layer"]
         J[User-Item Matrix]
         K[Cosine Similarity]
         L[Collaborative Filtering]
         M[Content-Based Filtering]
     end
 
-    subgraph Data["💾 Data Layer"]
+    subgraph Data["Data Layer"]
         N[(SQLite DB)]
         O[Users Table]
         P[Places Table]
@@ -82,8 +82,8 @@ flowchart TB
         R[Preferences Table]
     end
 
-    A -->|HTTP Request| C
-    B -->|HTTP Request| C
+    A --> C
+    B --> C
     C --> D
     C --> E
     C --> F
@@ -117,17 +117,17 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    A["👤 User Logs In"] --> B{"Has Ratings?"}
-    B -->|No| C["🎯 Show Content-Based<br/>Recommendations"]
-    B -->|Yes| D["📊 Build User-Item<br/>Rating Matrix"]
-    D --> E["🔍 Compute Cosine<br/>Similarity Between Users"]
-    E --> F["📋 Find Top-N<br/>Similar Users"]
-    F --> G["⭐ Predict Ratings for<br/>Unrated Places"]
-    G --> H["🔢 Sort by Predicted<br/>Rating Score"]
-    H --> I["🎁 Return Top<br/>CF Recommendations"]
-    C --> J["📦 Combine Results"]
+    A["User Logs In"] --> B{"Has Ratings?"}
+    B -->|No| C["Show Content-Based Recommendations"]
+    B -->|Yes| D["Build User-Item Rating Matrix"]
+    D --> E["Compute Cosine Similarity Between Users"]
+    E --> F["Find Top-N Similar Users"]
+    F --> G["Predict Ratings for Unrated Places"]
+    G --> H["Sort by Predicted Rating Score"]
+    H --> I["Return Top CF Recommendations"]
+    C --> J["Combine Results"]
     I --> J
-    J --> K["🖥️ Render<br/>Recommendations Page"]
+    J --> K["Render Recommendations Page"]
 
     style A fill:#3b82f6,color:#fff
     style B fill:#f59e0b,color:#fff
@@ -146,32 +146,32 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    subgraph Input["📥 Input Data"]
-        A1[User ID: 5]
-        A2[All User Ratings Matrix]
+    subgraph Input["Input Data"]
+        A1["User ID: 5"]
+        A2["All User Ratings Matrix"]
     end
 
     subgraph Step1["Step 1: Vectorize"]
-        B1[User 5 Vector:<br/>[4, 0, 5, 3, 0, 2]]
-        B2[User 12 Vector:<br/>[4, 5, 5, 0, 3, 2]]
-        B3[User 8 Vector:<br/>[3, 0, 4, 3, 0, 0]]
+        B1["User 5 Vector: (4, 0, 5, 3, 0, 2)"]
+        B2["User 12 Vector: (4, 5, 5, 0, 3, 2)"]
+        B3["User 8 Vector: (3, 0, 4, 3, 0, 0)"]
     end
 
     subgraph Step2["Step 2: Cosine Similarity"]
-        C1[simUser5,User12 =<br/>cosθ = 0.89]
-        C2[simUser5,User8 =<br/>cosθ = 0.95]
-        C3[... other users ...]
+        C1["sim(User5, User12) = cos = 0.89"]
+        C2["sim(User5, User8) = cos = 0.95"]
+        C3["... other users ..."]
     end
 
     subgraph Step3["Step 3: Weighted Prediction"]
-        D1[Place 2: Not rated by User 5]
-        D2[User 12 rated 5 ⭐]<br/>Weight: 0.89
-        D3[Predicted =<br/>Σ(sim × rating) / Σ(sim)]
-        D4[Predicted Rating ≈ 4.5 ⭐]
+        D1["Place 2: Not rated by User 5"]
+        D2["User 12 rated 5 stars, Weight: 0.89"]
+        D3["Predicted = sum(sim * rating) / sum(sim)"]
+        D4["Predicted Rating approx 4.5 stars"]
     end
 
-    subgraph Output["📤 Output"]
-        E1[Recommend Place 2<br/>with confidence 4.5/5]
+    subgraph Output["Output"]
+        E1["Recommend Place 2 with confidence 4.5/5"]
     end
 
     A1 --> B1
@@ -204,7 +204,7 @@ journey
     section Discovery
       Visit Homepage: 5: Visitor
       Browse Places: 4: Visitor
-      Search/Filter: 4: Visitor
+      Search Filter: 4: Visitor
     section Onboarding
       Register Account: 5: New User
       Set Preferences: 4: New User
@@ -221,40 +221,40 @@ journey
 
 ```mermaid
 flowchart TD
-    subgraph Landing["🌐 Landing"]
+    subgraph Landing["Landing"]
         A1[Homepage]
         A2[Featured Destinations]
-        A3[Explore by Country/Category]
+        A3[Explore by Country or Category]
     end
 
-    subgraph Auth["🔐 Authentication"]
+    subgraph Auth["Authentication"]
         B1[Login]
         B2[Register]
         B3[Session Management]
     end
 
-    subgraph Explore["🔍 Exploration"]
+    subgraph Explore["Exploration"]
         C1[Places Grid]
-        C2[Filters<br/>Country/Category/Sort]
+        C2["Filters: Country, Category, Sort"]
         C3[Search]
         C4[Place Detail]
     end
 
-    subgraph Interact["💬 Interaction"]
-        D1[Rate 1-5 Stars]
+    subgraph Interact["Interaction"]
+        D1["Rate 1-5 Stars"]
         D2[Write Review]
         D3[View Similar Places]
     end
 
-    subgraph Personalize["⚙️ Personalization"]
+    subgraph Personalize["Personalization"]
         E1[Profile Settings]
-        E2[Set Preferences<br/>Category/Country/Budget]
+        E2["Set Preferences: Category, Country, Budget"]
         E3[View My Ratings]
     end
 
-    subgraph Recommend["🎯 Recommendations"]
-        F1[AI-Powered CF Suggestions]
-        F2[Content-Based Matches]
+    subgraph Recommend["Recommendations"]
+        F1["AI-Powered CF Suggestions"]
+        F2["Content-Based Matches"]
         F3[Your Rated Places]
     end
 
@@ -287,10 +287,10 @@ flowchart TD
 
 ```mermaid
 erDiagram
-    USER ||--o{ RATING : "gives"
-    USER ||--o{ PREFERENCE : "has"
-    PLACE ||--o{ RATING : "receives"
-    PLACE ||--o{ REVIEW : "has"
+    USER ||--o{ RATING : gives
+    USER ||--o{ PREFERENCE : has
+    PLACE ||--o{ RATING : receives
+    PLACE ||--o{ REVIEW : has
 
     USER {
         int id PK
@@ -338,18 +338,18 @@ erDiagram
 
 | Feature | Description | Status |
 |---------|-------------|--------|
-| 🔐 **Secure Authentication** | Password hashing with Werkzeug, session-based auth | ✅ |
-| 🤖 **Collaborative Filtering** | User-user CF with cosine similarity (scikit-learn) | ✅ |
-| 🎯 **Content-Based Filtering** | Preference-based recommendations | ✅ |
-| ⭐ **Rating & Reviews** | 1-5 star ratings with text reviews | ✅ |
-| 🔍 **Smart Search** | Search across names, cities, countries, descriptions | ✅ |
-| 🎛️ **Advanced Filters** | Filter by country, category, sort by rating/name | ✅ |
-| 🌓 **Dark/Light Theme** | Full theme toggle with glassmorphism UI | ✅ |
-| 📱 **Responsive Design** | Mobile-first, works on all devices | ✅ |
-| 🗺️ **30+ Destinations** | Curated places from 11 countries | ✅ |
-| 📊 **Real-Time CF** | Similarity matrix rebuilds on every new rating | ✅ |
-| 🎨 **Modern UI** | Glassmorphism + Claymorphism design | ✅ |
-| 🌍 **Country/Category Browse** | Emoji-flag country cards + category icons | ✅ |
+| Secure Authentication | Password hashing with Werkzeug, session-based auth | ✅ |
+| Collaborative Filtering | User-user CF with cosine similarity (scikit-learn) | ✅ |
+| Content-Based Filtering | Preference-based recommendations | ✅ |
+| Rating & Reviews | 1-5 star ratings with text reviews | ✅ |
+| Smart Search | Search across names, cities, countries, descriptions | ✅ |
+| Advanced Filters | Filter by country, category, sort by rating or name | ✅ |
+| Dark/Light Theme | Full theme toggle with glassmorphism UI | ✅ |
+| Responsive Design | Mobile-first, works on all devices | ✅ |
+| 30+ Destinations | Curated places from 11 countries | ✅ |
+| Real-Time CF | Similarity matrix rebuilds on every new rating | ✅ |
+| Modern UI | Glassmorphism + Claymorphism design | ✅ |
+| Country/Category Browse | Emoji-flag country cards + category icons | ✅ |
 
 ---
 
@@ -357,31 +357,31 @@ erDiagram
 
 ```mermaid
 flowchart LR
-    subgraph Frontend["🎨 Frontend"]
+    subgraph Frontend["Frontend"]
         A1[HTML5]
         A2[Jinja2 Templates]
-        A3[CSS3 Glassmorphism]
+        A3["CSS3 Glassmorphism"]
         A4[Vanilla JS]
-        A5[Font Awesome 6]
+        A5["Font Awesome 6"]
     end
 
-    subgraph Backend["⚙️ Backend"]
-        B1[Python 3.10+]
-        B2[Flask 2.3+]
+    subgraph Backend["Backend"]
+        B1["Python 3.10+"]
+        B2["Flask 2.3+"]
         B3[Werkzeug]
         B4[Jinja2]
     end
 
-    subgraph ML["🧠 ML/Data"]
+    subgraph ML["ML/Data"]
         C1[scikit-learn]
         C2[NumPy]
         C3[Pandas]
-        C4[Cosine Similarity]
+        C4["Cosine Similarity"]
     end
 
-    subgraph Database["💾 Database"]
+    subgraph Database["Database"]
         D1[SQLite3]
-        D2[Flask-SQLAlchemy]
+        D2["Flask-SQLAlchemy"]
     end
 
     A1 --> A2
@@ -476,35 +476,35 @@ pandas>=2.0.0
 
 ```mermaid
 flowchart TD
-    A["📁 tour-recommender/"] --> B["📄 app.py"]
-    A --> C["📄 init_db.py"]
-    A --> D["📄 requirements.txt"]
-    A --> E["📄 README.md"]
-    A --> F["📁 templates/"]
-    A --> G["📁 static/"]
-    A --> H["📁 data/"]
+    A["tour-recommender/"] --> B["app.py"]
+    A --> C["init_db.py"]
+    A --> D["requirements.txt"]
+    A --> E["README.md"]
+    A --> F["templates/"]
+    A --> G["static/"]
+    A --> H["data/"]
 
-    F --> F1["📄 base.html"]
-    F --> F2["📄 index.html"]
-    F --> F3["📄 places.html"]
-    F --> F4["📄 place_detail.html"]
-    F --> F5["📄 login.html"]
-    F --> F6["📄 register.html"]
-    F --> F7["📄 profile.html"]
-    F --> F8["📄 recommendations.html"]
-    F --> F9["📄 features.html"]
-    F --> F10["📄 about.html"]
-    F --> F11["📄 contact.html"]
+    F --> F1["base.html"]
+    F --> F2["index.html"]
+    F --> F3["places.html"]
+    F --> F4["place_detail.html"]
+    F --> F5["login.html"]
+    F --> F6["register.html"]
+    F --> F7["profile.html"]
+    F --> F8["recommendations.html"]
+    F --> F9["features.html"]
+    F --> F10["about.html"]
+    F --> F11["contact.html"]
 
-    G --> G1["📁 css/"]
-    G --> G2["📁 js/"]
-    G --> G3["📁 images/"]
+    G --> G1["css/"]
+    G --> G2["js/"]
+    G --> G3["images/"]
 
-    G1 --> G1a["📄 style.css"]
-    G2 --> G2a["📄 main.js"]
-    G3 --> G3a["🖼️ *.png / *.jpg"]
+    G1 --> G1a["style.css"]
+    G2 --> G2a["main.js"]
+    G3 --> G3a["*.png / *.jpg"]
 
-    H --> H1["📄 tour_recommender.db"]
+    H --> H1["tour_recommender.db"]
 
     style A fill:#3b82f6,color:#fff
     style B fill:#f59e0b,color:#fff
@@ -556,26 +556,26 @@ tour-recommender/
 
 ```mermaid
 flowchart LR
-    subgraph Public["🌐 Public Routes"]
-        A1[GET /<br/>Homepage]
-        A2[GET /places<br/>Explore]
-        A3[GET /place/\<id\><br/>Detail]
-        A4[GET /about<br/>About]
-        A5[GET /features<br/>Features]
-        A6[GET /contact<br/>Contact]
+    subgraph Public["Public Routes"]
+        A1["GET / - Homepage"]
+        A2["GET /places - Explore"]
+        A3["GET /place/<id> - Detail"]
+        A4["GET /about - About"]
+        A5["GET /features - Features"]
+        A6["GET /contact - Contact"]
     end
 
-    subgraph Auth["🔐 Auth Routes"]
-        B1[GET/POST /login]
-        B2[GET/POST /register]
-        B3[GET /logout]
+    subgraph Auth["Auth Routes"]
+        B1["GET/POST /login"]
+        B2["GET/POST /register"]
+        B3["GET /logout"]
     end
 
-    subgraph Protected["🛡️ Protected Routes"]
-        C1[GET /recommendations<br/>AI Suggestions]
-        C2[GET /profile<br/>User Profile]
-        C3[POST /update_preferences]
-        C4[POST /rate_place]
+    subgraph Protected["Protected Routes"]
+        C1["GET /recommendations - AI Suggestions"]
+        C2["GET /profile - User Profile"]
+        C3["POST /update_preferences"]
+        C4["POST /rate_place"]
     end
 
     A1 --> A2
@@ -615,13 +615,13 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    subgraph Screens["📱 App Screenshots"]
-        A1["🏠 Homepage<br/>Hero + Featured + Countries + Categories"]
-        A2["🔍 Explore<br/>Filterable Grid of 30+ Destinations"]
-        A3["📍 Place Detail<br/>Hero Image + Info + Rating Form + Reviews"]
-        A4["🤖 Recommendations<br/>CF Suggestions + Content-Based + Your Ratings"]
-        A5["👤 Profile<br/>Avatar + Preferences + Rated Places"]
-        A6["🔐 Login/Register<br/>Glassmorphism Forms"]
+    subgraph Screens["App Screenshots"]
+        A1["Homepage - Hero + Featured + Countries + Categories"]
+        A2["Explore - Filterable Grid of 30+ Destinations"]
+        A3["Place Detail - Hero Image + Info + Rating Form + Reviews"]
+        A4["Recommendations - CF Suggestions + Content-Based + Your Ratings"]
+        A5["Profile - Avatar + Preferences + Rated Places"]
+        A6["Login/Register - Glassmorphism Forms"]
     end
 
     style Screens fill:#f3e8ff,stroke:#8b5cf6
@@ -644,10 +644,10 @@ Contributions are welcome! Please follow these steps:
 
 ```mermaid
 flowchart LR
-    A["🍴 Fork Repo"] --> B["🌿 Create Branch"]
-    B --> C["✏️ Make Changes"]
-    C --> D["✅ Test Locally"]
-    D --> E["📤 Push & PR"]
+    A["Fork Repo"] --> B["Create Branch"]
+    B --> C["Make Changes"]
+    C --> D["Test Locally"]
+    D --> E["Push & PR"]
 
     style A fill:#3b82f6,color:#fff
     style B fill:#f59e0b,color:#fff
@@ -709,14 +709,14 @@ copies or substantial portions of the Software.
 [![Telegram](https://img.shields.io/badge/Telegram-Chat-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/+918884294749)
 [![GitHub](https://img.shields.io/badge/GitHub-issu321-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/issu321)
 
-<br>
+<br><br>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=4000&pause=1000&color=8B5CF6&center=true&vCenter=true&width=500&lines=Thanks+for+visiting!;Star+⭐+this+repo+if+you+like+it!;Happy+Travels!+✈️🌍" alt="Closing Animation" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=4000&pause=1000&color=8B5CF6&center=true&vCenter=true&width=500&lines=Thanks+for+visiting!;Star+this+repo+if+you+like+it!;Happy+Travels!" alt="Closing Animation" />
 
 </div>
 
 ---
 
 <div align="center">
-  <sub>Built with Flask, scikit-learn, and lots of ☕ | Tour Recommender v1.0</sub>
+  <sub>Built with Flask, scikit-learn, and lots of coffee | Tour Recommender v1.0</sub>
 </div>
